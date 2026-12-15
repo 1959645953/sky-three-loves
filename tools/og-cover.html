@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    color: #f5f2ea;
+    background:
+      radial-gradient(ellipse 55% 70% at 8% 10%, rgba(106, 88, 255, .42), transparent 68%),
+      radial-gradient(ellipse 46% 64% at 96% 24%, rgba(255, 52, 78, .34), transparent 68%),
+      radial-gradient(ellipse 50% 55% at 66% 108%, rgba(129, 190, 225, .28), transparent 68%),
+      #070812;
+  }
+  .stars {
+    position: absolute; inset: 0; opacity: .75;
+    background-image:
+      radial-gradient(1.6px 1.6px at 8% 18%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 26% 70%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1.8px 1.8px at 38% 12%, rgba(207,231,247,.9), transparent),
+      radial-gradient(1.2px 1.2px at 52% 82%, rgba(255,255,255,.65), transparent),
+      radial-gradient(1.6px 1.6px at 64% 22%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 78% 62%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1.7px 1.7px at 90% 10%, rgba(255,180,188,.9), transparent),
+      radial-gradient(1.2px 1.2px at 94% 82%, #fff, transparent);
+    background-repeat: no-repeat;
+  }
+  .grain {
+    position: absolute; inset: 0; opacity: .06; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+  .inner { position: relative; z-index: 2; display: flex; height: 100%; padding: 56px 66px 52px; flex-direction: column; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .mark {
+    width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, #b7a8ff 0%, #ff6d7c 52%, #bfe3f7 100%);
+  }
+  .mark i { width: 48px; height: 48px; border-radius: 50%; background: #070812; display: grid; place-items: center; font-style: normal; font-size: 25px; font-weight: 700;
+    background-clip: text; -webkit-background-clip: text; }
+  .mark span { width: 48px; height: 48px; border-radius: 50%; background: #070812; display: grid; place-items: center; font-size: 25px; font-weight: 700;
+    color: #d9ccff; }
+  .brand-text strong { display: block; font-size: 23px; letter-spacing: .22em; line-height: 1.2; }
+  .brand-text small { display: block; margin-top: 6px; font-family: Georgia, "Times New Roman", serif; font-size: 12px; letter-spacing: .34em; color: rgba(245,242,234,.5); }
+  .top-right { text-align: right; font-family: Georgia, "Times New Roman", serif; font-size: 13px; letter-spacing: .28em; color: rgba(245,242,234,.48); line-height: 1.9; }
+  .main { margin-top: auto; margin-bottom: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+  .copy { max-width: 760px; }
+  .eyebrow { font-family: -apple-system, "Microsoft YaHei", sans-serif; font-size: 14px; letter-spacing: .32em; color: #b7a8ff; margin-bottom: 22px; }
+  h1 { font-size: 82px; line-height: 1.22; font-weight: 700; letter-spacing: .02em; }
+  h1 .grad { background: linear-gradient(100deg, #b9aaff 0%, #ff7787 48%, #d3ebfa 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 24px; font-family: -apple-system, "Microsoft YaHei", sans-serif; font-size: 21px; letter-spacing: .12em; color: rgba(245,242,234,.66); }
+  .sub b { color: #f5f2ea; font-weight: 600; }
+  .orbs { display: flex; flex-direction: column; gap: 16px; flex: none; }
+  .orb { width: 196px; height: 78px; border-radius: 22px; border: 1px solid rgba(255,255,255,.16); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: relative; overflow: hidden; }
+  .orb::before { content: ""; position: absolute; right: -26px; top: -34px; width: 110px; height: 110px; border-radius: 50%; filter: blur(3px); opacity: .8; }
+  .orb strong { font-size: 32px; letter-spacing: .14em; position: relative; z-index: 1; }
+  .orb em { font-family: Georgia, serif; font-size: 12px; letter-spacing: .1em; font-style: italic; opacity: .72; position: relative; z-index: 1; }
+  .orb.xu { background: linear-gradient(135deg, #1b1850, #0d0c2e); color: #f1ecff; }
+  .orb.xu::before { background: radial-gradient(circle, #b9a8ff, transparent 68%); }
+  .orb.bing { background: linear-gradient(135deg, #3a0d15, #160406); color: #fff0ed; }
+  .orb.bing::before { background: radial-gradient(circle, #ff4a5e, transparent 68%); }
+  .orb.nue { background: linear-gradient(135deg, #f4fafd, #cfe4f1); color: #172b3a; border-color: rgba(40,80,110,.22); }
+  .orb.nue::before { background: radial-gradient(circle, #7fb0cf, transparent 68%); }
+  .bottom { display: flex; align-items: center; justify-content: space-between; font-family: -apple-system, "Microsoft YaHei", sans-serif; font-size: 15px; letter-spacing: .14em; color: rgba(245,242,234,.5); }
+  .bottom b { color: rgba(245,242,234,.82); font-weight: 500; }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="inner">
+    <div class="top">
+      <div class="brand">
+        <div class="mark"><span>屹</span></div>
+        <div class="brand-text"><strong>沈屹</strong><small>光遇 · 三恋</small></div>
+      </div>
+      <div class="top-right">SKY · THREE WAYS<br>OF CLOSING IN</div>
+    </div>
+    <div class="main">
+      <div class="copy">
+        <div class="eyebrow">虚恋 · 病恋 · 虐恋｜沈屹的光遇三恋自介</div>
+        <h1>三扇门，<br>三种<span class="grad">靠近你</span>的方式。</h1>
+        <div class="sub"><b>推门</b>，选今晚想要的那一种温度。</div>
+      </div>
+      <div class="orbs">
+        <div class="orb xu"><strong>虚恋</strong><em>Illusory</em></div>
+        <div class="orb bing"><strong>病恋</strong><em>Obsessive</em></div>
+        <div class="orb nue"><strong>虐恋</strong><em>Angst</em></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div>一页了解风格 · 须知 · 下单方式</div>
+      <div class="dots"><i style="background:#b7a8ff"></i><i style="background:#ff5c6c"></i><i style="background:#cfe7f7"></i></div>
+      <div><b>光遇三恋</b> / SHEN YI</div>
+    </div>
+  </div>
+  <div class="grain"></div>
+</body>
+</html>

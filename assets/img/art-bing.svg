@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="暗红月食与黑色荆棘剪影">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#3a0810"/>
+      <stop offset="0.45" stop-color="#1b0508"/>
+      <stop offset="1" stop-color="#090203"/>
+    </radialGradient>
+    <radialGradient id="bloodGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff3849" stop-opacity=".85"/>
+      <stop offset="0.45" stop-color="#d4112a" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#4a0911" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ring" cx="50%" cy="50%" r="50%">
+      <stop offset="0.62" stop-color="#ff5f6d" stop-opacity="0"/>
+      <stop offset="0.8" stop-color="#ff4052" stop-opacity=".95"/>
+      <stop offset="0.9" stop-color="#ff9a8a" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff4052" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="disc" cx="42%" cy="36%" r="75%">
+      <stop offset="0" stop-color="#2b0b11"/>
+      <stop offset="0.7" stop-color="#110407"/>
+      <stop offset="1" stop-color="#050102"/>
+    </radialGradient>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0a8"/>
+      <stop offset="0.5" stop-color="#ff5a4e"/>
+      <stop offset="1" stop-color="#9c0f22"/>
+    </linearGradient>
+    <linearGradient id="thornShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0204"/>
+      <stop offset="1" stop-color="#1d0509"/>
+    </linearGradient>
+    <filter id="blur24" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="blur6" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .pulse { animation: pulse 5.6s ease-in-out infinite; }
+      .pulse2 { animation: pulse 7.4s ease-in-out -2.5s infinite; }
+      .rise { animation: rise 11s ease-in-out infinite alternate; }
+      .rise2 { animation: rise 15s ease-in-out -4s infinite alternate-reverse; }
+      .sway { animation: sway 13s ease-in-out infinite alternate; transform-origin: 640px 640px; }
+      @keyframes pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+      @keyframes rise { from { transform: translate3d(0,6px,0); } to { transform: translate3d(-12px,-26px,0); } }
+      @keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#bg)"/>
+
+  <!-- 血色雾光 -->
+  <circle cx="330" cy="292" r="252" fill="url(#bloodGlow)" opacity=".9"/>
+  <circle class="pulse" cx="330" cy="292" r="190" fill="#ff2d42" opacity=".26" filter="url(#blur24)"/>
+
+  <!-- 细碎星点 -->
+  <g fill="#ffb3a8">
+    <circle class="pulse" cx="96" cy="96" r="1.5" opacity=".7"/>
+    <circle class="pulse2" cx="540" cy="86" r="1.2" opacity=".6"/>
+    <circle class="pulse" cx="586" cy="214" r="1.4" opacity=".65"/>
+    <circle class="pulse2" cx="70" cy="286" r="1.2" opacity=".5"/>
+    <circle class="pulse" cx="170" cy="64" r="1" opacity=".55"/>
+    <circle class="pulse2" cx="486" cy="512" r="1.2" opacity=".5"/>
+  </g>
+
+  <!-- 月食 -->
+  <g>
+    <circle cx="330" cy="292" r="176" fill="url(#ring)" filter="url(#blur6)"/>
+    <circle cx="330" cy="292" r="168" fill="none" stroke="url(#ring)" stroke-width="10" opacity=".95"/>
+    <circle cx="330" cy="292" r="152" fill="url(#disc)"/>
+    <path d="M330 142 a150 150 0 0 1 106 42" fill="none" stroke="#ffd2c2" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="330" cy="292" r="150" fill="none" stroke="#ff6472" stroke-opacity=".28" stroke-width="1.5"/>
+    <circle class="pulse" cx="330" cy="292" r="212" fill="none" stroke="#ff4054" stroke-opacity=".16" stroke-width="1.4" stroke-dasharray="3 12"/>
+  </g>
+
+  <!-- 飘散余烬 -->
+  <g fill="url(#ember)" filter="url(#glow)">
+    <circle class="rise" cx="150" cy="390" r="3.2"/>
+    <circle class="rise2" cx="196" cy="486" r="2.2"/>
+    <circle class="rise" cx="470" cy="430" r="2.8"/>
+    <circle class="rise2" cx="508" cy="356" r="2"/>
+    <circle class="rise" cx="420" cy="544" r="2.4"/>
+    <circle class="rise2" cx="128" cy="232" r="1.8"/>
+    <circle class="rise" cx="548" cy="500" r="1.8"/>
+    <circle class="rise2" cx="238" cy="152" r="1.6"/>
+  </g>
+
+  <!-- 荆棘：左下主枝 -->
+  <g class="sway" stroke="url(#thornShade)" fill="url(#thornShade)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-24 528 C 96 498, 162 420, 224 358 C 282 300, 338 262, 404 216" fill="none" stroke-width="13"/>
+    <path d="M-24 528 C 96 498, 162 420, 224 358 C 282 300, 338 262, 404 216" fill="none" stroke="#6e0d1a" stroke-opacity=".5" stroke-width="1.4" transform="translate(2 -5)"/>
+    <path d="M62 486 C 92 436, 104 396, 102 348" fill="none" stroke-width="8"/>
+    <path d="M150 430 C 190 428, 226 446, 258 480" fill="none" stroke-width="7"/>
+    <path d="M268 314 C 292 344, 304 378, 304 416" fill="none" stroke-width="6"/>
+    <path d="M342 258 C 356 226, 380 200, 414 184" fill="none" stroke-width="6"/>
+    <!-- 尖刺 -->
+    <path d="M30 506 l-8 -30 l22 16z"/>
+    <path d="M92 464 l8 -30 l14 23z"/>
+    <path d="M182 394 l-6 -30 l22 15z"/>
+    <path d="M242 338 l4 -30 l16 20z"/>
+    <path d="M306 284 l-2 -28 l18 16z"/>
+    <path d="M370 238 l8 -26 l12 20z"/>
+    <path d="M96 392 l18 -10 l-8 24z"/>
+    <path d="M204 436 l4 26 l18 -18z"/>
+    <path d="M294 360 l22 -4 l-12 22z"/>
+    <path d="M360 220 l-16 -18 l24 2z"/>
+    <path d="M112 344 l-12 -20 l22 8z"/>
+    <path d="M388 190 l-2 -22 l16 14z"/>
+  </g>
+
+  <!-- 荆棘：右下副枝 -->
+  <g class="sway" stroke="url(#thornShade)" fill="url(#thornShade)" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:-6s">
+    <path d="M664 606 C 596 560, 548 500, 486 452 C 446 420, 414 392, 372 372" fill="none" stroke-width="11"/>
+    <path d="M664 606 C 596 560, 548 500, 486 452 C 446 420, 414 392, 372 372" fill="none" stroke="#6e0d1a" stroke-opacity=".45" stroke-width="1.3" transform="translate(-2 -5)"/>
+    <path d="M562 512 C 548 462, 558 426, 586 396" fill="none" stroke-width="7"/>
+    <path d="M470 444 C 452 478, 452 508, 466 540" fill="none" stroke-width="6"/>
+    <path d="M420 400 C 392 414, 372 432, 358 458" fill="none" stroke-width="5"/>
+    <path d="M502 468 l-22 -20 l26 2z"/>
+    <path d="M554 512 l-24 -4 l16 20z"/>
+    <path d="M608 568 l-24 4 l14 16z"/>
+    <path d="M450 424 l4 -24 l16 20z"/>
+    <path d="M566 434 l-20 -12 l22 -6z"/>
+    <path d="M468 500 l22 8 l-14 16z"/>
+    <path d="M398 394 l-18 4 l12 14z"/>
+    <path d="M374 448 l-20 -2 l14 -14z"/>
+  </g>
+
+  <!-- 前景暗角 -->
+  <rect width="640" height="640" fill="none"/>
+  <path d="M0 640 L0 582 C 120 618, 250 602, 380 620 S 560 606, 640 582 L640 640Z" fill="#070203" opacity=".82"/>
+
+  <!-- 暗红花瓣 -->
+  <g fill="#b3122b" opacity=".85">
+    <path class="rise" d="M116 428 c 12 -14 30 -10 34 4 c -12 11 -26 10 -34 -4z"/>
+    <path class="rise2" d="M486 396 c 9 -11 23 -8 26 3 c -9 9 -20 8 -26 -3z" opacity=".7"/>
+    <path class="rise" d="M540 312 c 7 -8 18 -6 21 2 c -8 7 -16 7 -21 -2z" opacity=".55"/>
+    <path class="rise2" d="M214 528 c 8 -9 19 -7 22 2 c -8 8 -17 7 -22 -2z" opacity=".6"/>
+  </g>
+</svg>

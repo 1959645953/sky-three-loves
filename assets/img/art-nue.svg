@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="雾蓝色窗前的枯枝与新芽">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f9fc"/>
+      <stop offset="0.5" stop-color="#dfeef6"/>
+      <stop offset="1" stop-color="#c4dceb"/>
+    </linearGradient>
+    <radialGradient id="mistGlow" cx="52%" cy="40%" r="55%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="0.5" stop-color="#d7eef9" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#b7d6e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7fbfe"/>
+      <stop offset="0.55" stop-color="#d9ebf6"/>
+      <stop offset="1" stop-color="#bcd8ea"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c9cb3"/>
+      <stop offset="0.5" stop-color="#4d6e87"/>
+      <stop offset="1" stop-color="#345269"/>
+    </linearGradient>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f4d64"/>
+      <stop offset="1" stop-color="#557891"/>
+    </linearGradient>
+    <linearGradient id="bud" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a6d6b8"/>
+      <stop offset="1" stop-color="#3f8567"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#8ebbd8"/>
+    </linearGradient>
+    <filter id="wash" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <style>
+      .fall { animation: fall 9s ease-in-out infinite; }
+      .fall2 { animation: fall 12s ease-in-out -3.5s infinite; }
+      .fall3 { animation: fall 14s ease-in-out -7s infinite; }
+      .breathe { animation: breathe 7s ease-in-out infinite; }
+      .breathe2 { animation: breathe 9s ease-in-out -3s infinite; }
+      @keyframes fall {
+        0% { transform: translate3d(0,-8px,0) rotate(0deg); opacity: 0; }
+        18% { opacity: .9; }
+        80% { opacity: .85; }
+        100% { transform: translate3d(-26px,92px,0) rotate(160deg); opacity: 0; }
+      }
+      @keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <rect width="640" height="640" fill="url(#mistGlow)"/>
+
+  <!-- 窗外水墨晕染 -->
+  <g filter="url(#wash)" opacity=".72">
+    <ellipse cx="216" cy="188" rx="98" ry="54" fill="#8db9d6" opacity=".55"/>
+    <ellipse cx="436" cy="240" rx="86" ry="48" fill="#a7cbe1" opacity=".65"/>
+    <ellipse cx="332" cy="470" rx="130" ry="56" fill="#7faecb" opacity=".5"/>
+    <ellipse cx="522" cy="430" rx="70" ry="40" fill="#9cc4dc" opacity=".45"/>
+  </g>
+
+  <!-- 窗框外发光 -->
+  <rect x="148" y="72" width="344" height="500" rx="6" fill="#ffffff" opacity=".35" filter="url(#soft)"/>
+
+  <!-- 窗内天空与远山 -->
+  <rect x="162" y="86" width="316" height="472" rx="2" fill="url(#pane)"/>
+  <path d="M162 430 C 220 396, 268 412, 318 394 S 420 364, 478 398 L478 558 L162 558Z" fill="#a9c9de" opacity=".55"/>
+  <path d="M162 468 C 236 440, 300 460, 360 444 S 440 424, 478 446 L478 558 L162 558Z" fill="#86abc5" opacity=".5"/>
+  <circle cx="408" cy="168" r="34" fill="#ffffff" opacity=".8"/>
+  <circle cx="408" cy="168" r="62" fill="#ffffff" opacity=".25" filter="url(#wash)"/>
+
+  <!-- 枯枝与老树 -->
+  <g fill="none" stroke="url(#trunk)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M188 558 C 214 492, 238 438, 266 378 C 290 326, 306 276, 300 214 C 296 178, 286 148, 272 118" stroke-width="15"/>
+    <path d="M264 384 C 308 350, 360 334, 420 318 C 448 310, 470 298, 490 280" stroke-width="8"/>
+    <path d="M298 246 C 336 220, 376 204, 426 186" stroke-width="6"/>
+    <path d="M280 170 C 250 152, 228 128, 214 98" stroke-width="5"/>
+    <path d="M300 300 C 330 286, 350 262, 356 236" stroke-width="4"/>
+    <path d="M330 342 C 344 366, 352 392, 350 420" stroke-width="3.5"/>
+    <path d="M372 196 C 386 174, 390 154, 388 130" stroke-width="3.5"/>
+    <path d="M420 318 C 446 330, 464 344, 476 364" stroke-width="3.5"/>
+    <path d="M242 432 C 222 414, 208 392, 200 366" stroke-width="4"/>
+    <path d="M456 300 C 478 300, 498 294, 516 282" stroke-width="3"/>
+    <path d="M274 124 C 262 110, 256 98, 254 82" stroke-width="3"/>
+  </g>
+  <!-- 树皮纹 -->
+  <g fill="none" stroke="#d7e8f3" stroke-opacity=".38" stroke-width="1.2" stroke-linecap="round">
+    <path d="M202 538 C 224 482, 244 436, 262 396"/>
+    <path d="M276 344 C 292 302, 298 260, 294 222"/>
+    <path d="M300 382 C 336 354, 384 338, 432 322"/>
+  </g>
+
+  <!-- 新芽 -->
+  <g fill="url(#bud)">
+    <path class="breathe" d="M254 82 c -12 -10 -12 -22 -2 -28 c 10 8 12 18 2 28z"/>
+    <path class="breathe2" d="M254 82 c 12 -8 22 -4 24 6 c -10 5 -19 3 -24 -6z"/>
+    <path class="breathe" d="M516 282 c -12 -9 -12 -22 -2 -27 c 10 8 12 18 2 27z"/>
+    <path class="breathe2" d="M516 282 c 12 -7 21 -3 23 6 c -9 5 -18 3 -23 -6z"/>
+    <path class="breathe" d="M388 132 c -8 -12 -4 -24 6 -28 c 8 9 7 20 -6 28z"/>
+    <path class="breathe2" d="M388 132 c 13 -4 22 2 22 12 c -10 3 -18 -2 -22 -12z"/>
+    <path class="breathe" d="M350 420 c 8 -12 20 -14 28 -6 c -7 10 -17 12 -28 6z"/>
+    <path class="breathe2" d="M476 364 c 4 -13 15 -18 25 -12 c -4 11 -13 15 -25 12z"/>
+  </g>
+
+  <!-- 窗棂 -->
+  <g fill="none" stroke="url(#frame)" stroke-linecap="round">
+    <rect x="160" y="84" width="320" height="476" rx="3" stroke-width="11"/>
+    <path d="M320 84 V560" stroke-width="8"/>
+    <path d="M160 322 H480" stroke-width="8"/>
+    <rect x="150" y="74" width="340" height="496" rx="8" stroke-opacity=".35" stroke-width="1.5"/>
+    <path d="M142 574 H498" stroke-width="12"/>
+  </g>
+  <!-- 木纹高光 -->
+  <g fill="none" stroke="#e9f4fa" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round">
+    <path d="M164 92 H314"/>
+    <path d="M166 330 H314"/>
+    <path d="M324 96 V312"/>
+  </g>
+
+  <!-- 窗台 -->
+  <path d="M118 574 H522 L534 600 H106Z" fill="#5b7d96"/>
+  <path d="M106 600 H534 L528 610 H112Z" fill="#3e5f78" opacity=".65"/>
+  <path d="M136 580 H504" stroke="#d5e8f4" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 飘落花瓣 -->
+  <g fill="url(#petal)">
+    <path class="fall" d="M360 150 c 8 -10 20 -8 23 2 c -8 8 -17 7 -23 -2z"/>
+    <path class="fall2" d="M430 376 c 7 -9 18 -7 21 2 c -8 7 -16 7 -21 -2z" opacity=".85"/>
+    <path class="fall3" d="M222 300 c 6 -8 16 -6 19 2 c -7 6 -14 6 -19 -2z" opacity=".8"/>
+    <path class="fall" d="M342 468 c 5 -7 13 -5 15 1 c -5 6 -11 5 -15 -1z" opacity=".65"/>
+    <path class="fall2" d="M404 206 c 5 -6 12 -5 14 1 c -5 5 -10 5 -14 -1z" opacity=".6"/>
+  </g>
+  <g fill="#6f9fbc" opacity=".55">
+    <circle class="breathe" cx="284" cy="332" r="2.2"/>
+    <circle class="breathe2" cx="386" cy="432" r="1.8"/>
+    <circle class="breathe" cx="212" cy="180" r="1.6"/>
+    <circle class="breathe2" cx="436" cy="514" r="2"/>
+  </g>
+
+  <!-- 底部雾气 -->
+  <g filter="url(#wash)" opacity=".85">
+    <ellipse cx="320" cy="606" rx="250" ry="34" fill="#ffffff"/>
+    <ellipse cx="160" cy="632" rx="180" ry="26" fill="#d4e8f3"/>
+    <ellipse cx="500" cy="628" rx="190" ry="28" fill="#d4e8f3"/>
+  </g>
+</svg>
