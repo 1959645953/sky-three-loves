@@ -23,7 +23,7 @@ const docIcon =
 const ART = {
   xu: { src: 'assets/img/xulian.jpg', w: 1077, h: 1041, alt: '淡紫薄雾中的湖面与天鹅' },
   bing: { src: 'assets/img/binlian.jpg', w: 818, h: 1235, alt: '暗红光线下交叠的双手与十字阴影' },
-  nue: { src: 'assets/img/nuelian.jpg', w: 1080, h: 1360, alt: '蓝色调的树影与枝叶' }
+  nue: { src: 'assets/img/nuelian.jpg', w: 960, h: 1209, alt: '蓝色调的树影与枝叶' }
 };
 
 const STYLES = {
