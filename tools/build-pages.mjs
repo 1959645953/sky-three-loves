@@ -75,7 +75,7 @@ const PAGES = [
     facts: [
       ['性别 / 年龄', '女 · 20'],
       ['星座 / 属性', '天蝎 · T'],
-      ['MBTI', 'ENFP'],
+      ['MBTI', 'ENFP/ISFP'],
       ['音色', '不定 · 可调整'],
       ['性格底色', '温柔 · 控制欲'],
       ['接单习惯', '接完删好友']
@@ -142,7 +142,7 @@ const PAGES = [
     facts: [
       ['性别 / 年龄', '女 · 20'],
       ['星座 / 属性', '天蝎 · T'],
-      ['MBTI', 'ENFP'],
+      ['MBTI', 'ENFP/ISFP'],
       ['音色', '不定 · 可调整'],
       ['性格底色', '毒舌又温柔'],
       ['接单习惯', '接完删好友']
@@ -228,7 +228,7 @@ const PAGES = [
     facts: [
       ['性别 / 年龄', '女 · 20'],
       ['星座 / 属性', '天蝎 · T'],
-      ['MBTI', 'ENFP'],
+      ['MBTI', 'ENFP/ISFP'],
       ['音色', '不定 · 可调整'],
       ['关系基调', '虐你虐我一体'],
       ['接单习惯', '接完删好友']
@@ -429,7 +429,7 @@ function rulesSection(page) {
         </div>
 
         <div class="boundary-note reveal">
-          <span class="badge-18" aria-hidden="true">18+</span>
+          <span class="badge-18" aria-hidden="true">17+</span>
           <p><strong>安全与边界：</strong>本站为光遇游戏内的虚拟情感演绎，仅限成年人；不接受色情、违法、自伤引导；所有掌控、偏执、疼感均为双方同意的剧情设定。任何不适，请立刻说安全词 <span class="mark">沈屹，我不喜欢这样</span>，无需理由。</p>
         </div>
       </div>
@@ -485,7 +485,7 @@ function ctaBand(page) {
       <div class="wrap cta-inner reveal">
         <p class="eyebrow">ENTER / 推门</p>
         <h2 id="ctaTitle">${page.ctaTitle}</h2>
-        <p class="cta-lead">复制下单口令，在群里 @沈屹 粘贴发送即可。价格与档期以群内当日公告为准。</p>
+        <p class="cta-lead">复制下单口令，联系派单即可。价格与档期以群内当日公告为准。</p>
         <div class="cta-actions">
           <button class="btn btn-primary" type="button" data-copy-style="${page.name}">
             复制下单口令
@@ -519,14 +519,14 @@ function footer() {
       </div>
       <div class="foot-col">
         <h3>下单</h3>
-        <p data-group-text>老板群内 @沈屹</p>
+        <p data-group-text>下单联系派单即可</p>
         <p class="foot-small" data-price-note>价格与档期以群内当日公告为准</p>
         <p class="wechat-row" data-wechat-row hidden><span>微信号</span><code data-wechat-id></code><button type="button" data-copy-wechat>复制</button></p>
       </div>
     </div>
     <div class="wrap foot-bottom">
       <p>© 2026 沈屹 · 光遇三恋</p>
-      <p>仅限成年人 · 理性消费 · 拒绝色情、违法与自伤引导</p>
+      <p>卡17+ · 理性消费 · 拒绝违法与自伤引导</p>
     </div>
   </footer>`;
 }
@@ -581,7 +581,7 @@ function buildPage(page) {
 
   <div class="sticky-cta" role="region" aria-label="快捷下单">
     <div class="sticky-note">
-      <span data-group-text>老板群内 @沈屹</span>
+      <span data-group-text>下单联系派单即可</span>
       <small>复制【${page.name}】下单口令，粘贴发送</small>
     </div>
     <button class="btn btn-primary" type="button" data-copy-style="${page.name}">复制下单口令</button>

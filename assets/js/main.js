@@ -315,9 +315,9 @@
   function buildOrderText(style) {
     var lines = [];
     if (style) {
-      lines.push('你好沈屹，我想约【' + style + '】。');
+      lines.push('我想点一单【' + style + '】。');
     } else {
-      lines.push('你好沈屹，我想约光遇三恋～');
+      lines.push('我想点一单三恋～');
       lines.push('想选的风格：（虚恋 / 病恋 / 虐恋，或让沈屹帮我选）');
     }
     lines.push('称呼：');

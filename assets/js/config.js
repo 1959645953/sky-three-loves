@@ -9,6 +9,6 @@
 window.SITE_CONFIG = {
   owner: '沈屹',
   wechatId: '', // 例如：'shenyi_xxx'；留空则不显示
-  groupText: '老板群内 @沈屹',
+  groupText: '下单联系派单即可',
   priceNote: '价格与档期以群内当日公告为准'
 };
