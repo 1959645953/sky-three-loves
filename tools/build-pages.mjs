@@ -58,8 +58,8 @@ const PAGES = [
     metaDescription:
       '沈屹的光遇虚恋自介：钓系、日常、引导。像雾里若即若离的靠近，在轻松暧昧的日常里带一点控制欲。含风格说明、接单须知与下单口令。',
     metaKeywords: '光遇虚恋,光遇三恋,沈屹,虚恋自介,光遇陪伴,钓系,日常,引导',
-    themeColor: '#07091c',
-    colorScheme: 'dark',
+    themeColor: '#faf9fe',
+    colorScheme: 'light',
     ogTitle: '虚恋｜不必声张，我自会循着你的气息而来',
     ogDescription: '钓系、日常、引导——像雾一样慢慢靠近。沈屹 · 光遇三恋。',
     hero: {
