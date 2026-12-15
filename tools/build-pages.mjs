@@ -20,6 +20,12 @@ const arrowSm =
 const docIcon =
   '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 3.5v4h4M8.5 12h7M8.5 15.5h7M8.5 8.5h2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+const ART = {
+  xu: { src: 'assets/img/xulian.jpg', w: 1077, h: 1041, alt: '淡紫薄雾中的湖面与天鹅' },
+  bing: { src: 'assets/img/binlian.jpg', w: 818, h: 1235, alt: '暗红光线下交叠的双手与十字阴影' },
+  nue: { src: 'assets/img/nuelian.jpg', w: 1080, h: 1360, alt: '蓝色调的树影与枝叶' }
+};
+
 const STYLES = {
   xu: {
     key: 'xu',
@@ -68,7 +74,6 @@ const PAGES = [
       en: '<p class="p-hero-en">No need to speak aloud. I will follow your scent to you.</p>',
       lead: '<p class="p-hero-lead">像雾里若即若离的靠近：不急着给答案，只用一点分寸、一点留白，让你一步步想靠近更多。</p>',
       tags: ['钓系', '日常', '引导', '一点点控制欲'],
-      artAlt: '紫蓝色夜空中的一弯新月与星轨',
       artCaption: 'Fig. 01 — 雾里看花'
     },
     idQuote: '深海不语，却容纳所有潮汐与心事。',
@@ -135,7 +140,6 @@ const PAGES = [
         '<p class="p-hero-quote-cn">我的灵魂有一块形状与你完美契合的缺损。不是由你来填满，就是让这空洞永远嘶吼着穿堂风。</p>',
       lead: '<p class="p-hero-lead">高浓度、强掌控、带暗黑张力的情绪拉扯。被看穿，被剖析，被一点点收进掌心——直到分不清，到底是谁囚禁了谁。</p>',
       tags: ['掌控', '剖析', '偏执张力', '暗黑美学'],
-      artAlt: '暗红月食与黑色荆棘剪影',
       artCaption: 'Fig. 02 — 血色月食'
     },
     idQuote: '直到我们彼此交融，分不清是谁囚禁了谁。',
@@ -221,7 +225,6 @@ const PAGES = [
       en: '<p class="p-hero-en">I still plant flowers on time, keeping the old thoughts.</p>',
       lead: '<p class="p-hero-lead">我仍按时栽花，守着旧日念想。老树又抽出新芽，从前开窗的人远走。克制、酸涩、走心——把旧约重新走一遍，在认真而清醒的疼里，把没说完的话说完。</p>',
       tags: ['剖析', '白话', '微文', '引导'],
-      artAlt: '雾蓝色窗前的枯枝与新芽',
       artCaption: 'Fig. 03 — 老树新芽'
     },
     idQuote: '繁花开了又谢，循环往复；蝶绕枯枝，日日空等。',
@@ -319,6 +322,7 @@ function switchBar(page) {
 
 function hero(page) {
   const h = page.hero;
+  const art = ART[page.key];
   const tags = h.tags.map((t) => `<li>${t}</li>`).join('');
   const middle = h.quote || h.en || '';
   return `<section class="p-hero" aria-labelledby="pageTitle">
@@ -340,7 +344,7 @@ function hero(page) {
         </div>
         <div class="p-hero-art">
           <figure class="art-frame">
-            <img src="assets/img/art-${page.key}.svg" alt="${h.artAlt}" width="640" height="640" decoding="async">
+            <img src="${art.src}" alt="${art.alt}" width="${art.w}" height="${art.h}" decoding="async">
             <figcaption>${h.artCaption}</figcaption>
           </figure>
           <span class="art-stamp" aria-hidden="true">沈屹<br>三恋</span>

@@ -13,7 +13,7 @@
 | `assets/css/style.css` | 全站样式与动效、响应式；浅色为主（首页素白、虚恋淡紫、虐恋雾蓝），病恋保留暗红深色。文件末尾「09 浅色页面修整」集中放浅色页的局部覆盖 |
 | `assets/js/config.js` | **唯一需要改的配置**：微信号、群内称呼、价格口径 |
 | `assets/js/main.js` | 复制口令、速配测试、滚动入场、吸底 CTA 等交互 |
-| `assets/img/art-*.svg` | 三张原创主题插画（月夜 / 月食荆棘 / 旧窗新芽） |
+| `assets/img/xulian.jpg` `binlian.jpg` `nuelian.jpg` | 三张主题插画（虚恋 / 病恋 / 虐恋），首页三扇门与三个子页共用 |
 | `assets/img/og-cover.jpg` | 1200×630 微信分享封面 |
 | `tools/build-pages.mjs` | 可选：批量生成三个子页的脚本 |
 | `tools/og-cover.html` | 可选：分享封面的源文件 |
