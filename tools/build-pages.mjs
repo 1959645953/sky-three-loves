@@ -426,8 +426,7 @@ function rulesSection(page) {
         </div>
 
         <div class="boundary-note reveal">
-          <span class="badge-18" aria-hidden="true">18+</span>
-          <p><strong>安全与边界：</strong>本站为光遇游戏内的虚拟情感演绎，仅限 18 岁以上成年人；不接受违法、自伤自杀诱导或现实伤害内容；所有掌控、偏执、疼感均为双方同意的剧情设定。任何不适，请立刻说安全词 <span class="mark">沈屹，我不喜欢这样</span>，无需理由。</p>
+          <p><strong>安全与边界：</strong>本站为光遇游戏内的虚拟情感演绎，不接受违法、自伤自杀诱导或现实伤害内容；所有掌控、偏执、疼感均为双方同意的剧情设定。任何不适，请立刻说安全词 <span class="mark">沈屹，我不喜欢这样</span>，无需理由。</p>
         </div>
       </div>
     </section>`;
@@ -506,7 +505,7 @@ function footer() {
     </div>
     <div class="wrap foot-bottom">
       <p>© 2026 沈屹 · 光遇三恋</p>
-      <p>仅限 18+ · 理性交流 · 拒绝违法与自伤引导</p>
+      <p>理性交流 · 拒绝违法与自伤引导</p>
     </div>
   </footer>`;
 }
