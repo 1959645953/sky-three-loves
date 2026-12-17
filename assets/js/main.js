@@ -221,7 +221,7 @@
       copyText(text).then(function (ok) {
         if (ok) {
           closeSheet();
-          showToast('已复制，去群里粘贴即可');
+          showToast('已复制，粘贴发给派派即可');
         } else {
           selectSheetText();
           showToast('请长按上方文字，手动全选复制');
@@ -267,7 +267,7 @@
   function handleCopy(text, successMessage) {
     copyText(text).then(function (ok) {
       if (ok) {
-        showToast(successMessage || '已复制，去群里粘贴即可');
+        showToast(successMessage || '已复制，粘贴发给派派即可');
       } else {
         openSheet(text);
       }
@@ -305,7 +305,30 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. 三恋速配测试
+     6. 生成基本情况（复制后粘贴发给派派）
+     ------------------------------------------------------------------------ */
+  function buildBasicText() {
+    return [
+      '我想了解一下三恋～',
+      '想选的风格：（虚恋 / 病恋 / 虐恋，或让沈屹帮我选）',
+      '称呼：',
+      '喜点：',
+      '雷点：',
+      '期望时间：',
+      '备注：已读须知'
+    ].join('\n');
+  }
+
+  function initCopyButtons() {
+    $all('[data-copy-general]').forEach(function (btn) {
+      on(btn, 'click', function () {
+        handleCopy(buildBasicText(), '基本情况已复制，粘贴发给派派即可');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. 三恋速配测试
      ------------------------------------------------------------------------ */
   var QUIZ_RESULTS = {
     xu: {
@@ -455,6 +478,7 @@
     initReveal();
     initStickyCta();
     initSheetKeyboard();
+    initCopyButtons();
     initQuiz();
   }
 

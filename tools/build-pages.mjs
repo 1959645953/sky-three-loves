@@ -292,7 +292,7 @@ function header(page) {
         ${nav}
         <a href="index.html#choose">怎么选</a>
       </nav>
-      <a class="head-cta" href="index.html#order">群内联系</a>
+      <a class="head-cta" href="index.html#order">联系派派</a>
     </div>
   </header>`;
 }
@@ -465,7 +465,7 @@ function ctaBand(page) {
       <div class="wrap cta-inner reveal">
         <p class="eyebrow">ENTER / 推门</p>
         <h2 id="ctaTitle">${page.ctaTitle}</h2>
-        <p class="cta-lead">想了解【${page.name}】，<strong data-group-text>群里说一声即可</strong>，把称呼与喜点发给我就好。</p>
+        <p class="cta-lead">想了解【${page.name}】，<strong data-group-text>联系派派即可</strong>，把称呼与喜点发给我就好。</p>
         <div class="cta-actions">
           <a class="btn btn-primary" href="index.html#order">
             怎么联系
@@ -499,7 +499,7 @@ function footer() {
       </div>
       <div class="foot-col">
         <h3>联系</h3>
-        <p data-group-text>群里说一声即可</p>
+        <p data-group-text>联系派派即可</p>
         <p class="wechat-row" data-wechat-row hidden><span>微信号</span><code data-wechat-id></code><button type="button" data-copy-wechat>复制</button></p>
       </div>
     </div>
@@ -560,7 +560,7 @@ function buildPage(page) {
 
   <div class="sticky-cta" role="region" aria-label="快捷入口">
     <div class="sticky-note">
-      <span data-group-text>群里说一声即可</span>
+      <span data-group-text>联系派派即可</span>
       <small>想了解【${page.name}】，先看看须知与边界</small>
     </div>
     <a class="btn btn-primary" href="#rules">先看须知</a>
