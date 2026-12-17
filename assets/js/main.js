@@ -1,6 +1,6 @@
 /* ==========================================================================
    沈屹 · 光遇三恋 —— 站点交互
-   功能：配置注入 / 吸顶导航 / 滚动进度 / 入场动效 / 复制下单口令 /
+   功能：配置注入 / 吸顶导航 / 滚动进度 / 入场动效 / 复制与文字面板 /
         三恋速配测试 / 移动端吸底 CTA
    说明：全部使用原生 JavaScript，无任何外部依赖；不支持的旧浏览器会优雅降级。
    ========================================================================== */
@@ -31,11 +31,6 @@
     if (config.groupText) {
       $all('[data-group-text]').forEach(function (el) {
         el.textContent = config.groupText;
-      });
-    }
-    if (config.priceNote) {
-      $all('[data-price-note]').forEach(function (el) {
-        el.textContent = config.priceNote;
       });
     }
     if (config.wechatId) {
@@ -203,14 +198,14 @@
       '<div class="sheet-backdrop" data-sheet-close></div>' +
       '<div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">' +
         '<div class="sheet-head">' +
-          '<h2 id="sheetTitle">长按复制下单口令</h2>' +
+          '<h2 id="sheetTitle">长按复制</h2>' +
           '<button class="sheet-close" type="button" aria-label="关闭复制面板" data-sheet-close>&times;</button>' +
         '</div>' +
-        '<p class="sheet-desc">当前浏览器没有自动复制成功。口令已经帮你填好，长按下面的文字全选复制，或点“全选口令”后再复制。</p>' +
+        '<p class="sheet-desc">当前浏览器没有自动复制成功。内容已经帮你填好，长按下面的文字全选复制，或点“全选文字”后再复制。</p>' +
         '<textarea class="sheet-text" id="sheetText" readonly></textarea>' +
         '<div class="sheet-actions">' +
           '<button class="btn btn-primary btn-sm" type="button" data-sheet-copy>再试一次复制</button>' +
-          '<button class="btn btn-ghost btn-sm" type="button" data-sheet-select>全选口令</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-sheet-select>全选文字</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(sheetEl);
@@ -226,7 +221,7 @@
       copyText(text).then(function (ok) {
         if (ok) {
           closeSheet();
-          showToast('口令已复制，去群里粘贴给沈屹吧');
+          showToast('已复制，去群里粘贴即可');
         } else {
           selectSheetText();
           showToast('请长按上方文字，手动全选复制');
@@ -272,7 +267,7 @@
   function handleCopy(text, successMessage) {
     copyText(text).then(function (ok) {
       if (ok) {
-        showToast(successMessage || '口令已复制，去群里粘贴给沈屹吧');
+        showToast(successMessage || '已复制，去群里粘贴即可');
       } else {
         openSheet(text);
       }
@@ -310,63 +305,26 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. 下单口令
-     ------------------------------------------------------------------------ */
-  function buildOrderText(style) {
-    var lines = [];
-    if (style) {
-      lines.push('我想点一单【' + style + '】。');
-    } else {
-      lines.push('我想点一单三恋～');
-      lines.push('想选的风格：（虚恋 / 病恋 / 虐恋，或让沈屹帮我选）');
-    }
-    lines.push('称呼：');
-    lines.push('喜点：');
-    lines.push('雷点：');
-    lines.push('期望时间：');
-    lines.push('备注：已读须知');
-    return lines.join('\n');
-  }
-
-  function initCopyButtons() {
-    $all('[data-copy-style]').forEach(function (btn) {
-      on(btn, 'click', function () {
-        var style = btn.getAttribute('data-copy-style');
-        handleCopy(buildOrderText(style), '【' + style + '】下单口令已复制，去群里粘贴给沈屹吧');
-      });
-    });
-
-    $all('[data-copy-general]').forEach(function (btn) {
-      on(btn, 'click', function () {
-        handleCopy(buildOrderText(''), '下单口令已复制，去群里粘贴给沈屹吧');
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     7. 三恋速配测试
+     6. 三恋速配测试
      ------------------------------------------------------------------------ */
   var QUIZ_RESULTS = {
     xu: {
       name: '虚恋',
       title: '你今晚适合被雾慢慢裹住。',
       desc: '你不想要太用力的关系，更吃若即若离的分寸感。虚恋里的沈屹会用钓系、日常和引导，让你在不知不觉间想靠近更多。',
-      href: 'xulian.html',
-      copyLabel: '复制下单口令'
+      href: 'xulian.html'
     },
     bing: {
       name: '病恋',
       title: '你今晚想被看穿，也被牢牢攥住。',
       desc: '你要的不是轻飘飘的甜，而是高浓度的拉扯与掌控。病恋里的沈屹会剖析你、逼视你，用偏执和反差把情绪推到边缘。',
-      href: 'binglian.html',
-      copyLabel: '复制下单口令'
+      href: 'binglian.html'
     },
     nue: {
       name: '虐恋',
       title: '你心里有一封没寄出的旧信。',
       desc: '你想认认真真疼一场，把没说完的话说完。虐恋里的沈屹会用剖析、白话、微文与引导，陪你走完这场清醒的酸涩。',
-      href: 'nuelian.html',
-      copyLabel: '复制下单口令'
+      href: 'nuelian.html'
     }
   };
 
@@ -393,7 +351,6 @@
     var titleEl = $('[data-result-title]', shell);
     var descEl = $('[data-result-desc]', shell);
     var linkEl = $('[data-result-link]', shell);
-    var copyBtn = $('[data-result-copy]', shell);
     var restartBtn = $('[data-quiz-restart]', shell);
 
     if (!steps.length || !resultEl) return;
@@ -445,8 +402,6 @@
       descEl.textContent = data.desc;
       linkEl.setAttribute('href', data.href);
       linkEl.setAttribute('aria-label', '推开' + data.name + '的门');
-      copyBtn.setAttribute('data-copy-style', data.name);
-      copyBtn.textContent = data.copyLabel;
       resultEl.classList.add('is-active');
       resultEl.focus({ preventScroll: true });
 
@@ -500,7 +455,6 @@
     initReveal();
     initStickyCta();
     initSheetKeyboard();
-    initCopyButtons();
     initQuiz();
   }
 

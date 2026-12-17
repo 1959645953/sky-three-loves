@@ -4,7 +4,7 @@
    01 设计变量与主题
    02 基础重置与工具类
    03 头部、页脚、通用按钮
-   04 首页：Hero / 门 / 关于 / 速选 / 速配 / 下单
+   04 首页：Hero / 门 / 关于 / 速选 / 速配 / 联系与边界
    05 三恋子页：Hero / 资料 / 风格 / 须知 / 原文档 / 交叉导航 / CTA
    06 浮层：Toast / 复制面板 / 移动端吸底 CTA
    07 动效与响应式
@@ -1907,7 +1907,7 @@ body.theme-xu .site-foot {
   color: var(--ink);
 }
 
-/* 下单 */
+/* 联系与边界 */
 .order-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -1997,7 +1997,7 @@ body.theme-xu .site-foot {
 }
 
 .boundary-card::before {
-  content: "17+";
+  content: "18+";
   position: absolute;
   right: -6px;
   top: -24px;
