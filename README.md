@@ -67,8 +67,8 @@ window.SITE_CONFIG = {
 
 ## 六、部署与微信分享
 
-1. 本站是纯静态站点，已发布到 WorkBuddy 托管：<https://sky-three-loves.app.workbuddy.host/?sharecode=WMNEXCEOHQ>。
-2. 四个页面与 `tools/build-pages.mjs` 的 `<meta property="og:image">` 已写成带域名的绝对地址（并携带 `sharecode`，否则托管会返回 403）。如果以后换域名或重新发布后分享码变化，记得同步修改这一处。
+1. 本站是纯静态站点，已发布到 GitHub Pages：<https://1959645953.github.io/sky-three-loves/>（仓库 `1959645953/sky-three-loves`，`master` 分支根目录，含 `.nojekyll`）。另保留一份 WorkBuddy 托管：<https://sky-three-loves.app.workbuddy.host/?sharecode=WMNEXCEOHQ>。
+2. 四个页面与 `tools/build-pages.mjs` 的 `<meta property="og:image">`、`og:url` 已写成 GitHub Pages 的绝对地址。如果以后换域名或改名仓库，记得同步修改这一处。
 3. 微信内分享会读取 `<title>` 与 `description`；更新后如果群里有旧缓存，可在链接后加 `?v=2` 再发。
 4. 不要公开 `.tmp-*`、研究资料或任何私人联系方式；本项目已清理临时文件。
 5. 页面包含基础访问统计脚本（`workbuddy-analytics`），只记录匿名访问，用于了解打开情况；如不需要可删掉四个 HTML `<head>` 里的那一行。
@@ -79,5 +79,5 @@ window.SITE_CONFIG = {
 - [ ] 三部手机（微信内置浏览器）分别点开三扇门，确认跳转正确
 - [ ] 完成一次速配测试，点结果按钮能进入正确风格页、「看看怎么联系」能跳到须知区
 - [ ] 页面上不再出现「下单 / 口令 / 价格 / 退款 / 接单 / 原始文档外链」等交易化内容
-- [ ] 三个子页资料卡「相处习惯」是否仍为「结束后互不打扰」
+- [ ] 资料卡不出现「相处习惯 / 结束后互不打扰」等旧字段
 - [ ] 把线上域名填进四个页面的 `og:image` 后重新发布

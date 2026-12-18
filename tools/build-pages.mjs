@@ -522,8 +522,8 @@ function buildPage(page) {
   <meta property="og:type" content="article">
   <meta property="og:title" content="${page.ogTitle}">
   <meta property="og:description" content="${page.ogDescription}">
-  <meta property="og:image" content="https://sky-three-loves.app.workbuddy.host/assets/img/og-cover.jpg?sharecode=WMNEXCEOHQ">
-  <meta property="og:url" content="https://sky-three-loves.app.workbuddy.host/?sharecode=WMNEXCEOHQ">
+  <meta property="og:image" content="https://1959645953.github.io/sky-three-loves/assets/img/og-cover.jpg">
+  <meta property="og:url" content="https://1959645953.github.io/sky-three-loves/">
   <meta name="twitter:card" content="summary_large_image">
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">

@@ -14,3 +14,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# 平台/申诉临时文件（保留本地，不随 GitHub 公开仓库上传）
+.wbapp_*.genie
+612aee645cee28d358a60030d55ae4ba.txt
